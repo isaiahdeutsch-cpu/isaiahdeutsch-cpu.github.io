@@ -307,6 +307,21 @@
   .stacktrax-phones .ph-right{ transform:rotate(5deg) translateY(14px); }
   @media(max-width:480px){ .stacktrax-phones .ph-mid{ margin:0 -10px; } .stacktrax-phones img{ border-radius:14px; } }
 
+  /* Work With Me */
+  .work-intro{ font-size:17.5px; color:var(--ink-2); margin:0; max-width:58ch; line-height:1.6; }
+  .work-intro strong{ color:var(--ink); }
+  .work-grid{ display:grid; gap:16px; margin-top:22px; }
+  @media(min-width:760px){ .work-grid{ grid-template-columns:repeat(3, 1fr); gap:18px; } }
+  .work-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);
+  }
+  .work-card .work-num{ font-family:"Oswald", "Arial Narrow", Arial, sans-serif; font-weight:800; color:var(--accent-text); font-size:14px; display:block; margin:0 0 10px; }
+  .work-card h3{ font-family:"Oswald", "Arial Narrow", Arial, sans-serif; font-weight:600; font-size:19px; margin:0 0 6px; text-transform:uppercase; letter-spacing:.01em; }
+  .work-card p{ margin:0; color:var(--muted); font-size:15.5px; line-height:1.5; }
+  .work-fit{ margin:22px 0 0; font-size:16px; color:var(--ink-2); line-height:1.55; }
+  .work-fit strong{ color:var(--ink); }
+  .work-cta{ margin-top:22px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
   /* Connect */
   .connect-grid{ display:grid; gap:24px; }
   @media(min-width:860px){ .connect-grid{ grid-template-columns:.9fr 1.1fr; gap:32px; align-items:start; } }
@@ -343,6 +358,9 @@
   }
   @media(prefers-color-scheme: dark){ .submit-btn{ background:#ffffff; color:#111111; } }
   .form-fine{ text-align:center; color:var(--muted); font-size:13px; margin:12px 0 0; }
+  .dm-alt{ margin-top:20px; padding-top:18px; border-top:1px solid var(--line); text-align:center; }
+  .dm-alt p{ color:var(--muted); font-size:14px; margin:0 0 12px; }
+  .dm-alt .btn{ width:100%; }
   .success{
     display:none; text-align:center; padding:28px 10px 10px;
   }
@@ -365,6 +383,43 @@
   .platform-pill strong{ font-size:14.5px; }
   .platform-pill span{ font-size:13.5px; color:var(--muted); font-weight:600; }
   .platform-pill i{ font-style:normal; background:var(--ink); color:var(--bg); font-size:13px; font-weight:700; padding:7px 12px; border-radius:3px; }
+
+  /* Brands I Work With — under the socials in Follow Along */
+  .brands-block{
+    margin-top:16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; box-shadow:var(--shadow);
+  }
+  .brands-block .label{ margin-bottom:0; }
+  .brand-row{
+    display:grid; gap:6px 16px; padding:18px 0; border-top:1px solid var(--line); margin-top:18px;
+    align-items:center;
+  }
+  .brand-row + .brand-row{ margin-top:0; }
+  .brand-row h4{ font-family:"Oswald", "Arial Narrow", Arial, sans-serif; font-weight:600; font-size:20px; margin:0; text-transform:uppercase; letter-spacing:.01em; }
+  .brand-row p{ margin:3px 0 0; color:var(--muted); font-size:15.5px; line-height:1.5; }
+  .brand-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:8px; }
+  .code-chip{
+    display:inline-flex; align-items:center; background:var(--accent-soft); color:var(--accent-text);
+    border:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    font-size:13.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+    padding:7px 12px; border-radius:4px; white-space:nowrap;
+  }
+  .free-note{
+    display:inline-flex; align-items:center; color:var(--ink-2);
+    border:1px solid var(--line); background:var(--surface-2);
+    font-size:13.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    padding:7px 12px; border-radius:4px; white-space:nowrap;
+  }
+  .brand-visit{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--ink); color:var(--bg); text-decoration:none; font-weight:700; font-size:14px;
+    text-transform:uppercase; letter-spacing:.04em; padding:10px 18px; border-radius:4px; min-height:44px; white-space:nowrap;
+  }
+  .brand-visit:hover{ text-decoration:underline; }
+  @media(min-width:760px){
+    .brand-row{ grid-template-columns:1fr auto; }
+    .brand-meta{ margin-top:0; justify-content:flex-end; }
+  }
 
   /* Backup email band */
   .backup-band{
@@ -599,11 +654,10 @@
           </div>
           <p style="margin-top:18px; font-size:14px;">New account, growing from scratch — 5 posts in and building. The best time to follow is early.</p>
           <div class="also-on">
-            <p>Also on</p>
+            <p>Socials</p>
             <div class="also-on-row">
               <a class="platform-pill" href="https://www.youtube.com/@isaiahjdeutsch" target="_blank" rel="noopener"><strong>YouTube</strong><span>@isaiahjdeutsch</span><i>Watch ↗</i></a>
               <a class="platform-pill" href="https://www.tiktok.com/@isaiahjdeutsch" target="_blank" rel="noopener"><strong>TikTok</strong><span>@isaiahjdeutsch</span><i>Follow ↗</i></a>
-              <a class="platform-pill" href="https://lyvn.io" target="_blank" rel="noopener"><strong>Lyvn — lyvn.io</strong><i>Visit ↗</i></a>
             </div>
           </div>
         </div>
@@ -619,6 +673,29 @@
           <div class="topic">
             <span class="topic-num">03</span>
             <div><h4>Getting healthy again</h4><p>Habits, research, and lessons from taking my own health seriously — shared plainly, no hype.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="brands-block">
+        <p class="label">Brands I Work With</p>
+        <div class="brand-row">
+          <div>
+            <h4>Lyvn</h4>
+            <p>My research peptide store. US-compounded, third-party tested.</p>
+          </div>
+          <div class="brand-meta">
+            <span class="code-chip">ISAIAH — 20% off</span>
+            <a class="brand-visit" href="https://lyvn.io/?ref=ISAIAH" target="_blank" rel="noopener">Visit ↗</a>
+          </div>
+        </div>
+        <div class="brand-row">
+          <div>
+            <h4>StackTrax</h4>
+            <p>The tracking app I built. Peptides, supplements, nutrition, weight, water, all in one place.</p>
+          </div>
+          <div class="brand-meta">
+            <span class="free-note">Free to start</span>
+            <a class="brand-visit" href="https://stacktrax.com" target="_blank" rel="noopener">Visit ↗</a>
           </div>
         </div>
       </div>
@@ -687,6 +764,39 @@
     </div>
   </section>
 
+  <!-- WORK WITH ME -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Work With Me</p>
+        <h2>Let’s work together</h2>
+      </div>
+      <p class="work-intro">I partner with brands I actually use. My audience is other parents working on their health — raising kids, working real jobs, and trying to show up better for the people who count on them. <strong>If I wouldn’t use it, I won’t post it.</strong></p>
+      <div class="work-grid">
+        <div class="work-card">
+          <span class="work-num">01</span>
+          <h3>UGC Video</h3>
+          <p>Content made for your brand’s channels, ready to run.</p>
+        </div>
+        <div class="work-card">
+          <span class="work-num">02</span>
+          <h3>Sponsored Content</h3>
+          <p>Reels and posts to my audience, in my own voice.</p>
+        </div>
+        <div class="work-card">
+          <span class="work-num">03</span>
+          <h3>Affiliate Partnerships</h3>
+          <p>Long-term, performance-based. We grow together.</p>
+        </div>
+      </div>
+      <p class="work-fit"><strong>Best fit:</strong> supplements and nutrition, home-gym equipment, recovery, apparel, food and family brands.</p>
+      <div class="work-cta">
+        <a class="btn btn-primary" href="#connect">Start a conversation</a>
+        <a class="btn btn-secondary" href="/media-kit.pdf" download>Download my media kit</a>
+      </div>
+    </div>
+  </section>
+
   <!-- CONNECT -->
   <section id="connect">
     <div class="wrap">
@@ -741,6 +851,10 @@
             <h4>Got it — thank you.</h4>
             <p id="successText">Your message is on its way. I read everything myself and I’ll reply to the email you gave.</p>
             <button type="button" class="btn btn-secondary" id="sendAnother" style="margin-top:18px;">Send another message</button>
+          </div>
+          <div class="dm-alt">
+            <p>Prefer to reach out on Instagram instead?</p>
+            <a class="btn btn-secondary" href="https://ig.me/m/isaiahjdeutsch" target="_blank" rel="noopener">DM me on Instagram ↗</a>
           </div>
         </div>
       </div>
