@@ -644,11 +644,7 @@
           <div id="formWrap">
             <h3>Send a message</h3>
             <p>Fill this out and I’ll get back to you at the email you provide.</p>
-            <form id="contactForm" action="https://formsubmit.co/isaiahdeutsch@gmail.com" method="POST" novalidate>
-              <input type="hidden" name="_next" value="https://isaiahdeutsch.com/?sent=1" />
-              <input type="hidden" name="_template" value="table" />
-              <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_subject" id="formSubject" value="" />
+            <form id="contactForm" novalidate>
               <div class="form-row">
                 <div class="field">
                   <label for="name">Your name</label>
@@ -738,40 +734,14 @@
     var successText = document.getElementById('successText');
     var errorEl = document.getElementById('formError');
     var sendAnother = document.getElementById('sendAnother');
-    var subjectField = document.getElementById('formSubject');
     function showSuccess(text){
       successText.textContent = text;
       wrap.style.display = 'none';
       success.classList.add('show');
       success.scrollIntoView({behavior:'smooth', block:'center'});
     }
-    // Returning from FormSubmit with ?sent=1: show the success panel.
-    try {
-      var params = new URLSearchParams(window.location.search);
-      if (params.get('sent') === '1') {
-        var storedFirst = null;
-        var storedEmail = null;
-        try {
-          storedFirst = sessionStorage.getItem('contactFirst');
-          storedEmail = sessionStorage.getItem('contactEmail');
-        } catch (err) {}
-        var sentText;
-        if (storedFirst && storedEmail) {
-          sentText = 'Thanks, ' + storedFirst + ' — your message was sent to my inbox. I read everything myself and I’ll reply to ' + storedEmail + '.';
-        } else if (storedEmail) {
-          sentText = 'Your message was sent to my inbox. I read everything myself and I’ll reply to ' + storedEmail + '.';
-        } else if (storedFirst) {
-          sentText = 'Thanks, ' + storedFirst + ' — your message was sent to my inbox. I read everything myself and I’ll reply to the email you gave.';
-        } else {
-          sentText = 'Your message was sent to my inbox. I read everything myself and I’ll reply to the email you gave.';
-        }
-        showSuccess(sentText);
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, document.title, window.location.pathname + window.location.hash);
-        }
-      }
-    } catch (err) {}
     form.addEventListener('submit', function(e){
+      e.preventDefault();
       var name = document.getElementById('name').value.trim();
       var email = document.getElementById('email').value.trim();
       var message = document.getElementById('message').value.trim();
@@ -779,26 +749,69 @@
       var topicLabel = topicSel.options[topicSel.selectedIndex].text;
       errorEl.style.display = 'none';
       if(!name || !email || !message){
-        e.preventDefault();
         errorEl.textContent = 'Please fill in your name, email, and a short message.';
         errorEl.style.display = 'block';
         return;
       }
       if(email.indexOf('@') === -1 || email.indexOf('.') === -1){
-        e.preventDefault();
         errorEl.textContent = 'That email doesn’t look quite right — mind checking it?';
         errorEl.style.display = 'block';
         return;
       }
       var first = name.split(' ')[0];
-      if (subjectField) {
-        subjectField.value = 'New hello from isaiahdeutsch.com — ' + topicLabel;
+      var submitBtn = form.querySelector('.submit-btn');
+      var originalBtnText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
       }
-      try {
-        sessionStorage.setItem('contactFirst', first);
-        sessionStorage.setItem('contactEmail', email);
-      } catch (err) {}
-      // Valid: let the native form submission proceed to FormSubmit.
+      function restoreButton(){
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+      function showFailure(){
+        restoreButton();
+        errorEl.textContent = 'That didn’t go through — give it another try, or DM me on Instagram @isaiahjdeutsch.';
+        errorEl.style.display = 'block';
+      }
+      var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timeoutId = controller ? setTimeout(function(){ controller.abort(); }, 30000) : null;
+      var fetchOptions = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: 'ac860fd9-29cc-4a31-be02-6632db8200c2',
+          subject: 'New hello from isaiahdeutsch.com — ' + topicLabel,
+          from_name: name,
+          replyto: email,
+          name: name,
+          email: email,
+          topic: topicLabel,
+          message: message,
+          botcheck: false
+        })
+      };
+      if (controller) fetchOptions.signal = controller.signal;
+      fetch('https://api.web3forms.com/submit', fetchOptions)
+        .then(function(res){
+          if (timeoutId) clearTimeout(timeoutId);
+          return res.json().catch(function(){ return null; }).then(function(data){
+            if (res.ok && data && data.success) {
+              var sentText = 'Thanks, ' + first + ' — your message was sent to my inbox. I read everything myself and I’ll reply to ' + email + '.';
+              form.reset();
+              restoreButton();
+              showSuccess(sentText);
+            } else {
+              showFailure();
+            }
+          });
+        })
+        .catch(function(){
+          if (timeoutId) clearTimeout(timeoutId);
+          showFailure();
+        });
     });
     sendAnother.addEventListener('click', function(){
       form.reset();
