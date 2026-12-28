@@ -507,9 +507,8 @@
   <!-- MOBILE NAV — COMPONENT 1: menu panel (mobile only) -->
   <nav class="mnav-panel" id="mnavPanel" aria-label="Mobile" hidden>
     <a href="#story">My Story <span class="mnav-arrow" aria-hidden="true">→</span></a>
-    <a href="#follow">Follow Along <span class="mnav-arrow" aria-hidden="true">→</span></a>
+    <a href="#follow">Links <span class="mnav-arrow" aria-hidden="true">→</span></a>
     <a href="#guides">Free Guides <span class="mnav-arrow" aria-hidden="true">→</span></a>
-    <a href="#building">StackTrax <span class="mnav-arrow" aria-hidden="true">→</span></a>
     <a href="#connect">Say Hello <span class="mnav-arrow" aria-hidden="true">→</span></a>
   </nav>
 </header>
@@ -604,6 +603,7 @@
             <div class="also-on-row">
               <a class="platform-pill" href="https://www.youtube.com/@isaiahjdeutsch" target="_blank" rel="noopener"><strong>YouTube</strong><span>@isaiahjdeutsch</span><i>Watch ↗</i></a>
               <a class="platform-pill" href="https://www.tiktok.com/@isaiahjdeutsch" target="_blank" rel="noopener"><strong>TikTok</strong><span>@isaiahjdeutsch</span><i>Follow ↗</i></a>
+              <a class="platform-pill" href="https://lyvn.io" target="_blank" rel="noopener"><strong>Lyvn — lyvn.io</strong><i>Visit ↗</i></a>
             </div>
           </div>
         </div>
@@ -792,7 +792,7 @@
 <nav class="mtabbar" id="mtabbar" aria-label="Mobile quick navigation">
   <a href="#story">Story</a>
   <a href="#guides">Guides</a>
-  <a href="#building">StackTrax</a>
+  <a href="#follow">Links</a>
   <a href="#connect">Say Hello</a>
 </nav>
 
@@ -978,7 +978,12 @@
     function onScroll(){
       var probe = window.scrollY + window.innerHeight * 0.35;
       var current = null;
-      sections.forEach(function(s){ if(docTop(s) <= probe) current = s; });
+      /* #guides is nested inside #follow, so tab order (Story, Guides,
+         Links, Say Hello) is not document order. Sort by position so
+         Guides wins inside the guides card and Links (#follow) wins
+         in the rest of the Follow Along section. */
+      var ordered = sections.slice().sort(function(a, b){ return docTop(a) - docTop(b); });
+      ordered.forEach(function(s){ if(docTop(s) <= probe) current = s; });
       if(current){
         var match = links.filter(function(l){ return l.getAttribute('href') === '#' + current.id; })[0];
         if(match) setActive(match);
