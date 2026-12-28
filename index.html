@@ -644,7 +644,7 @@
           <div id="formWrap">
             <h3>Send a message</h3>
             <p>Fill this out and I’ll get back to you at the email you provide.</p>
-            <form id="contactForm" action="mailto:isaiahdeutsch@gmail.com" method="post" enctype="text/plain" novalidate>
+            <form id="contactForm" method="post" enctype="text/plain" novalidate>
               <div class="form-row">
                 <div class="field">
                   <label for="name">Your name</label>
@@ -762,16 +762,10 @@
         return;
       }
       var first = name.split(' ')[0];
-      function mailtoFallback(){
-        var subject = 'Hello from isaiahdeutsch.com — ' + topicLabel;
-        var body = 'Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topicLabel + '\n\n' + message;
-        window.location.href = 'mailto:' + RECIPIENT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-        showSuccess('Thanks, ' + first + ' — your email app should open with your note ready to go. Just hit send there and it lands straight in my inbox. I read everything myself and I’ll reply to ' + email + '.');
-      }
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
       var controller = window.AbortController ? new AbortController() : null;
-      var timer = controller ? setTimeout(function(){ controller.abort(); }, 10000) : null;
+      var timer = controller ? setTimeout(function(){ controller.abort(); }, 60000) : null;
       fetch(DELIVERY_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -793,13 +787,15 @@
         if(res.ok){
           showSuccess('Thanks, ' + first + ' — your message was sent to my inbox. I read everything myself and I’ll reply to ' + email + '.');
         } else {
-          mailtoFallback();
+          errorEl.textContent = "That didn't go through — the form service is being slow right now. Give it another try, or DM me on Instagram @isaiahjdeutsch.";
+          errorEl.style.display = 'block';
         }
       }).catch(function(){
         if(timer) clearTimeout(timer);
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send message';
-        mailtoFallback();
+        errorEl.textContent = "That didn't go through — the form service is being slow right now. Give it another try, or DM me on Instagram @isaiahjdeutsch.";
+        errorEl.style.display = 'block';
       });
     });
     sendAnother.addEventListener('click', function(){
