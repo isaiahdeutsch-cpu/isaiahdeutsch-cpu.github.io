@@ -644,7 +644,11 @@
           <div id="formWrap">
             <h3>Send a message</h3>
             <p>Fill this out and I’ll get back to you at the email you provide.</p>
-            <form id="contactForm" method="post" enctype="text/plain" novalidate>
+            <form id="contactForm" action="https://formsubmit.co/isaiahdeutsch@gmail.com" method="POST" novalidate>
+              <input type="hidden" name="_next" value="https://isaiahdeutsch.com/?sent=1" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_subject" id="formSubject" value="" />
               <div class="form-row">
                 <div class="field">
                   <label for="name">Your name</label>
@@ -734,17 +738,40 @@
     var successText = document.getElementById('successText');
     var errorEl = document.getElementById('formError');
     var sendAnother = document.getElementById('sendAnother');
-    var RECIPIENT = 'isaiahdeutsch@gmail.com';
-    var DELIVERY_URL = 'https://formsubmit.co/ajax/' + RECIPIENT;
-    var submitBtn = form.querySelector('.submit-btn');
+    var subjectField = document.getElementById('formSubject');
     function showSuccess(text){
       successText.textContent = text;
       wrap.style.display = 'none';
       success.classList.add('show');
       success.scrollIntoView({behavior:'smooth', block:'center'});
     }
+    // Returning from FormSubmit with ?sent=1: show the success panel.
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('sent') === '1') {
+        var storedFirst = null;
+        var storedEmail = null;
+        try {
+          storedFirst = sessionStorage.getItem('contactFirst');
+          storedEmail = sessionStorage.getItem('contactEmail');
+        } catch (err) {}
+        var sentText;
+        if (storedFirst && storedEmail) {
+          sentText = 'Thanks, ' + storedFirst + ' — your message was sent to my inbox. I read everything myself and I’ll reply to ' + storedEmail + '.';
+        } else if (storedEmail) {
+          sentText = 'Your message was sent to my inbox. I read everything myself and I’ll reply to ' + storedEmail + '.';
+        } else if (storedFirst) {
+          sentText = 'Thanks, ' + storedFirst + ' — your message was sent to my inbox. I read everything myself and I’ll reply to the email you gave.';
+        } else {
+          sentText = 'Your message was sent to my inbox. I read everything myself and I’ll reply to the email you gave.';
+        }
+        showSuccess(sentText);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, document.title, window.location.pathname + window.location.hash);
+        }
+      }
+    } catch (err) {}
     form.addEventListener('submit', function(e){
-      e.preventDefault();
       var name = document.getElementById('name').value.trim();
       var email = document.getElementById('email').value.trim();
       var message = document.getElementById('message').value.trim();
@@ -752,51 +779,26 @@
       var topicLabel = topicSel.options[topicSel.selectedIndex].text;
       errorEl.style.display = 'none';
       if(!name || !email || !message){
+        e.preventDefault();
         errorEl.textContent = 'Please fill in your name, email, and a short message.';
         errorEl.style.display = 'block';
         return;
       }
       if(email.indexOf('@') === -1 || email.indexOf('.') === -1){
+        e.preventDefault();
         errorEl.textContent = 'That email doesn’t look quite right — mind checking it?';
         errorEl.style.display = 'block';
         return;
       }
       var first = name.split(' ')[0];
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending…';
-      var controller = window.AbortController ? new AbortController() : null;
-      var timer = controller ? setTimeout(function(){ controller.abort(); }, 60000) : null;
-      fetch(DELIVERY_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          name: name,
-          email: email,
-          topic: topicLabel,
-          message: message,
-          _replyto: email,
-          _subject: 'New hello from isaiahdeutsch.com — ' + topicLabel,
-          _template: 'table',
-          _captcha: 'false'
-        }),
-        signal: controller ? controller.signal : undefined
-      }).then(function(res){
-        if(timer) clearTimeout(timer);
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send message';
-        if(res.ok){
-          showSuccess('Thanks, ' + first + ' — your message was sent to my inbox. I read everything myself and I’ll reply to ' + email + '.');
-        } else {
-          errorEl.textContent = "That didn't go through — the form service is being slow right now. Give it another try, or DM me on Instagram @isaiahjdeutsch.";
-          errorEl.style.display = 'block';
-        }
-      }).catch(function(){
-        if(timer) clearTimeout(timer);
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send message';
-        errorEl.textContent = "That didn't go through — the form service is being slow right now. Give it another try, or DM me on Instagram @isaiahjdeutsch.";
-        errorEl.style.display = 'block';
-      });
+      if (subjectField) {
+        subjectField.value = 'New hello from isaiahdeutsch.com — ' + topicLabel;
+      }
+      try {
+        sessionStorage.setItem('contactFirst', first);
+        sessionStorage.setItem('contactEmail', email);
+      } catch (err) {}
+      // Valid: let the native form submission proceed to FormSubmit.
     });
     sendAnother.addEventListener('click', function(){
       form.reset();
